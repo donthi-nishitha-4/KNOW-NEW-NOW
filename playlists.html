@@ -1,54 +1,84 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>Playlists</title>
-    </head>
-    <style>
-        body{
-            background-color: #121212;
-            color: #e0e0e0;
-            font-family: 'DM Serif Text', serif;
-            line-height: 1.6em;
-            margin: 0;
-            align-items: center;
-        }
-        h1{
-            text-align: left;
-            font-size: 2em;
-            margin-bottom: 20px;
-        }
-        p{
-            font-size: larger;
-            text-align: center;
-            margin: auto;
-        }
-        img{
-            display: block;
-            margin: 0 auto;
-            border-radius: 2px;
-            padding: 10px;
-            height: 520px;
-            width: 520;
-            align-items: center;
-        }
-    </style>
-    <body>
-        <h1>Playlists</h1>
-        <br>
-        <p>AI Playlist</p>
-        <br>
-        <a href="https://www.youtube.com/watch?v=UlVxUzAsQTE&list=PLX0jYgx3WmNJkxqQLp6BsJNDCvEZySfEQ&pp=gAQB0gcJCbAEOCosWNin" target="_blank"><img src = genai.png></a>
-        <br><br>
-        <p> DBMS Playlist</p>
-        <br>
-        <a href="https://www.youtube.com/watch?v=LYLAaI4nxrs&list=PLX0jYgx3WmNImrunlhDoIo-_rAENbwvxV&pp=gAQB" target="_blank"><img src = dbms.png></a>
-        <br><br>
-        <p> Math Playlist</p>
-        <br>
-        <a href="https://www.youtube.com/watch?v=eSQOcWjezYQ&list=PLX0jYgx3WmNLCfAThPDMWhqGbQepBO9Oj" target="_blank"><img src = Math.jpg></a>
-        <br><br>
-        <p> Canva Playlist</p>
-        <br>
-        <a href="https://www.youtube.com/watch?v=kCz-mG9LCwM&list=PLX0jYgx3WmNIssHWaEBd7c-I88MHeYRoY&pp=gAQB" target="_blank"><img src = canva.jpg></a>
-    </body>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playlists — KNOW NEW NOW</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <a href="index.html" title="Back to Home">
+          <img class="brand-logo" src="images/KNOW NEW NOW.png" alt="KNOW NEW NOW logo" />
+        </a>
+        <div class="brand-text">
+          <h1>KNOW NEW NOW</h1>
+          <p class="brand-tagline">Curated Learning Playlists</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-open-newsletter>Subscribe</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="articles.html">Articles</a>
+      <a class="nav-link active" href="playlists.html">Playlists</a>
+      <a class="nav-link" href="https://www.youtube.com/@n4nishitha/videos" target="_blank" rel="noopener">Videos &amp;
+        Podcasts</a>
+      <a class="nav-link" href="https://www.youtube.com/@n4nishitha/posts" target="_blank" rel="noopener">Quizzlets</a>
+      <a class="nav-link" href="https://www.linkedin.com/in/donthi-nishitha041/" target="_blank"
+        rel="noopener">Suggestions</a>
+      <a class="nav-link" href="https://donthi-nishitha-4.github.io/portfolio-temp/" target="_blank"
+        rel="noopener">About</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="section-header">
+      <h2>Learning Playlists</h2>
+      <a class="btn btn-secondary btn-sm" href="index.html">&larr; Back Home</a>
+    </div>
+    <div id="playlists-filters" class="filter-bar" aria-label="Filter playlists by category"></div>
+    <div id="playlists-grid" class="cards-grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 KNOW NEW NOW &middot; Crafted by Donthi Nishitha</p>
+  </footer>
+
+  <!-- Newsletter Modal -->
+  <div class="modal-backdrop" id="newsletter-modal" aria-hidden="true" role="dialog" aria-labelledby="newsletter-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="newsletter-title" style="margin: 0;">Subscribe to KNOW NEW NOW</h2>
+        <button type="button" class="modal-close" id="newsletter-close" aria-label="Close modal">&times;</button>
+      </div>
+      <p style="color: var(--text-secondary); margin-top: 0;">
+        Get daily quizzes, curious facts, and beginner-friendly tech updates.
+      </p>
+      <form id="newsletter-form" style="display: flex; flex-direction: column; gap: 12px;">
+        <input type="email" id="newsletter-email" class="input-field" placeholder="you@example.com" required
+          aria-label="Email address" />
+        <button type="submit" class="btn btn-primary">Join Newsletter</button>
+        <p id="newsletter-status" style="margin: 0; font-size: 0.9rem;" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
 </html>
